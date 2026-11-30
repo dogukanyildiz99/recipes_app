@@ -1,6 +1,6 @@
 # Recipes App
 
-Recipes App is an offline recipe tracker application. The app is developed using Flutter.
+Recipes App is a recipe tracker application. The app is developed using Flutter.
 
 ## App Pages
 
