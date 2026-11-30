@@ -12,6 +12,9 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  GlobalKey<FormState> _loginFormKey = GlobalKey();
+  
+  String? username, password;
  
   @override
   Widget build(BuildContext context) {
@@ -58,17 +61,41 @@ class _LoginPageState extends State<LoginPage> {
       height: MediaQuery.sizeOf(context).height * 0.30,
       width: MediaQuery.sizeOf(context).width * 0.90,
       child: Form(
+        key: _loginFormKey,
         child: Column(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
               TextFormField(
+                initialValue: "dogukan99",
+                onSaved: (value) {
+                  setState(() {
+                    username = value;
+                  });
+                },
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return "Please enter a username";
+                  }
+                },
                 decoration: InputDecoration(
                   hintText: "Username",
                 ),
               ),
               TextFormField(
+                initialValue: "12345",
+                onSaved: (value) {
+                  setState(() {
+                    password = value;
+                  });
+                },
+                obscureText: true,
+                validator: (value) {
+                  if (value == null || value.length < 5) {
+                    return "Please enter a valid password";
+                  }
+                },
                 decoration: InputDecoration(
                   hintText: "Password",
                 ),
@@ -84,7 +111,11 @@ class _LoginPageState extends State<LoginPage> {
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 0.60,
       child: ElevatedButton(
-        onPressed: () {},
+        onPressed: () {
+          if (_loginFormKey.currentState?.validate() ?? false) {
+            _loginFormKey.currentState?.save();
+          }
+        },
         child: const Text(
           "Login",
         ),
