@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:recipes_app/services/auth_service.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -68,7 +69,7 @@ class _LoginPageState extends State<LoginPage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
               TextFormField(
-                initialValue: "dogukan99",
+                initialValue: "emilys",
                 onSaved: (value) {
                   setState(() {
                     username = value;
@@ -84,7 +85,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
               TextFormField(
-                initialValue: "12345",
+                initialValue: "emilyspass",
                 onSaved: (value) {
                   setState(() {
                     password = value;
@@ -111,9 +112,13 @@ class _LoginPageState extends State<LoginPage> {
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 0.60,
       child: ElevatedButton(
-        onPressed: () {
+        onPressed: () async {
           if (_loginFormKey.currentState?.validate() ?? false) {
             _loginFormKey.currentState?.save();
+            bool result = await AuthService().login(
+              username!,
+              password!
+            );
           }
         },
         child: const Text(
