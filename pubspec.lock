@@ -405,6 +405,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.12.2"
+  status_alert:
+    dependency: "direct main"
+    description:
+      name: status_alert
+      sha256: "40526dc34e1aaa9e32c6bae5a93eb2ffafc53237e30a693b94341954de3f1177"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.0.1"
   stream_channel:
     dependency: transitive
     description:

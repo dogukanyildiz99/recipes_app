@@ -22,7 +22,8 @@ class AuthService {
       }); 
       if (response?.statusCode == 200 && response?.data != null) {
         user = User.fromJson(response!.data);
-        print(user);
+        HTTPService().setup(bearerToken: user!.accessToken);
+        return true;
       }
     } catch (e) {
       print(e);
