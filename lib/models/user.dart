@@ -6,7 +6,8 @@ class User {
     String lastName;
     String gender;
     String image;
-    String token;
+    String accessToken;
+    String refreshToken;
 
     User({
         required this.id,
@@ -16,7 +17,8 @@ class User {
         required this.lastName,
         required this.gender,
         required this.image,
-        required this.token,
+        required this.accessToken,
+        required this.refreshToken,
     });
 
     User copyWith({
@@ -27,7 +29,8 @@ class User {
         String? lastName,
         String? gender,
         String? image,
-        String? token,
+        String? accessToken,
+        String? refreshToken,
     }) => 
         User(
             id: id ?? this.id,
@@ -37,7 +40,8 @@ class User {
             lastName: lastName ?? this.lastName,
             gender: gender ?? this.gender,
             image: image ?? this.image,
-            token: token ?? this.token,
+            accessToken: accessToken ?? this.accessToken,
+            refreshToken: refreshToken ?? this.refreshToken,
         );
 
     factory User.fromJson(Map<String, dynamic> json) => User(
@@ -48,7 +52,8 @@ class User {
         lastName: json["lastName"],
         gender: json["gender"],
         image: json["image"],
-        token: json["token"],
+        accessToken: json["accessToken"],
+        refreshToken: json["refreshToken"],
     );
 
     Map<String, dynamic> toJson() => {
@@ -59,6 +64,7 @@ class User {
         "lastName": lastName,
         "gender": gender,
         "image": image,
-        "token": token,
+        "accessToken": accessToken,
+        "refreshToken": refreshToken,
     };
 }
