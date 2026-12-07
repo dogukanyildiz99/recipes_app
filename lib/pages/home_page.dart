@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:recipes_app/models/recipe.dart';
+import 'package:recipes_app/services/data_service.dart';
 import 'package:recipes_app/theme/app_colors.dart';
 
 class HomePage extends StatefulWidget {
@@ -30,6 +32,7 @@ class _HomePageState extends State<HomePage> {
       child: Column(
         children: [
           _recipeTypeButtons(),
+          _recipesList(),
         ],
       ),
     );
@@ -94,6 +97,42 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+
+  Widget _recipesList() {
+    return Expanded(
+      child: FutureBuilder(
+        future: DataService().getRecipes(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+          if(snapshot.hasError) {
+            return const Center(
+              child: Text("Unable to load data."),
+            );
+          }
+          return ListView.builder(
+            itemCount: snapshot.data!.length,
+            itemBuilder: (context, index ) {
+              Recipe recipe = snapshot.data![index];
+              return ListTile(
+                isThreeLine: true,
+                subtitle: Text(
+                  "${recipe.cuisine}\nDifficulty: ${recipe.difficulty}",
+                ),
+                title: Text(
+                  recipe.name,
+                ),
+              );
+            },
+          );
+        },
       ),
     );
   }
