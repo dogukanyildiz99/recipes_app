@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:recipes_app/models/recipe.dart';
+import 'package:recipes_app/pages/recipe_page.dart';
 import 'package:recipes_app/services/data_service.dart';
 import 'package:recipes_app/theme/app_colors.dart';
 
@@ -143,6 +144,12 @@ class _HomePageState extends State<HomePage> {
             itemBuilder: (context, index ) {
               Recipe recipe = snapshot.data![index];
               return ListTile(
+                onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) {
+                      return RecipePage();
+                    }),
+                  );
+                },
                 contentPadding: const EdgeInsets.only(
                   top: 20.0,
                 ),
