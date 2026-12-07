@@ -28,6 +28,7 @@ class _HomePageState extends State<HomePage> {
 
   Widget _buildUI() {
     return Container(
+      padding: EdgeInsets.all(10.0),
       color: AppColors.sage,
       child: Column(
         children: [
@@ -122,12 +123,24 @@ class _HomePageState extends State<HomePage> {
             itemBuilder: (context, index ) {
               Recipe recipe = snapshot.data![index];
               return ListTile(
+                contentPadding: const EdgeInsets.only(
+                  top: 20.0,
+                ),
                 isThreeLine: true,
                 subtitle: Text(
                   "${recipe.cuisine}\nDifficulty: ${recipe.difficulty}",
                 ),
+                leading: Image.network(
+                  recipe.image,
+                ),
                 title: Text(
                   recipe.name,
+                ),
+                trailing: Text("${
+                  recipe.rating.toString()} ⭐",
+                  style: TextStyle(
+                    fontSize: 15,
+                  ),
                 ),
               );
             },
