@@ -1,7 +1,8 @@
 # Recipes App
 
-Recipes App is a recipe tracker application. The app is developed using Flutter.
-
+Recipes App is a recipe tracker application developed using Flutter.
+- Filter recipes according to different categories
+- See a detailed recipe page of the recipes with image
 ## App Pages
 
 - Login Page
