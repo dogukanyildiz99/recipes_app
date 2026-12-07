@@ -109,9 +109,15 @@ class RecipePage extends StatelessWidget {
           return Row(
             children: [
               const Icon(
-                Icons.check_box,
+                Icons.circle,
+                size: 8.0,
               ),
-              Text(" $i"),
+              Text(
+                " $i",
+                style: TextStyle(
+                  fontSize: 18.0,
+                ),
+              ),
             ],
           );
         }).toList(),
