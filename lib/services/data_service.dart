@@ -23,5 +23,6 @@ class DataService {
       List<Recipe> recipes = data.map((e) => Recipe.fromJson(e)).toList();
       return recipes;
     }
+    return null;
   }
 }

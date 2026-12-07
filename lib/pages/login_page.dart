@@ -97,6 +97,7 @@ class _LoginPageState extends State<LoginPage> {
                   if (value == null || value.isEmpty) {
                     return "Please enter a username";
                   }
+                  return null;
                 },
                 decoration: InputDecoration(
                   hintText: "Username",
@@ -114,6 +115,7 @@ class _LoginPageState extends State<LoginPage> {
                   if (value == null || value.length < 5) {
                     return "Please enter a valid password";
                   }
+                  return null;
                 },
                 decoration: InputDecoration(
                   hintText: "Password",
@@ -142,6 +144,7 @@ class _LoginPageState extends State<LoginPage> {
               password!,
             );
             if (result) {
+              // ignore: use_build_context_synchronously
               Navigator.pushReplacementNamed(context, "/home");
             } else {
               StatusAlert.show(

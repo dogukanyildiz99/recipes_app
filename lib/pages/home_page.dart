@@ -146,7 +146,9 @@ class _HomePageState extends State<HomePage> {
               return ListTile(
                 onTap: () {
                   Navigator.push(context, MaterialPageRoute(builder: (context) {
-                      return RecipePage();
+                      return RecipePage(
+                        recipe: recipe,
+                      );
                     }),
                   );
                 },
